@@ -6,6 +6,9 @@
  * to a persistent absolute directory on the server (for example
  * /home/tapaboss/data/objects). PUBLIC_OBJECT_DIR is optional and is used for
  * the legacy public-asset route.
+ *
+ * Cloudflare R2 takes priority when R2_ACCOUNT_ID, R2_ACCESS_KEY_ID,
+ * R2_SECRET_ACCESS_KEY and R2_BUCKET are all set (see ./r2Storage.ts).
  */
 
 import { createReadStream } from "node:fs";
@@ -14,6 +17,7 @@ import { basename, join, normalize, relative, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { randomUUID } from "node:crypto";
 import { Storage, type File } from "@google-cloud/storage";
+import { R2Client, r2ConfigFromEnv, type R2ObjectFile } from "./r2Storage";
 
 const REPLIT_SIDECAR_ENDPOINT = "http://127.0.0.1:1106";
 const legacyObjectStorageClient = new Storage({
@@ -130,7 +134,25 @@ function objectFileAt(root: string, objectName: string): LocalObjectFile {
   return new LocalObjectFile(`/objects/${safeName}`, filePath, `${filePath}.meta.json`);
 }
 
-type StoredObjectFile = LocalObjectFile | File;
+type StoredObjectFile = LocalObjectFile | File | R2ObjectFile;
+
+let r2ClientCache: { signature: string; client: R2Client } | null = null;
+
+/** The R2 client when R2 is configured, else null. Rebuilt if the env changes. */
+function r2(): R2Client | null {
+  const config = r2ConfigFromEnv();
+  if (!config) return null;
+  const signature = JSON.stringify(config);
+  if (r2ClientCache?.signature !== signature) {
+    r2ClientCache = { signature, client: new R2Client(config, () => new ObjectNotFoundError()) };
+  }
+  return r2ClientCache.client;
+}
+
+function r2PrivateFile(client: R2Client, objectName: string): R2ObjectFile {
+  const safe = assertSafeObjectName(objectName);
+  return client.file(`/objects/${safe}`, `${client.config.privatePrefix}${safe}`);
+}
 
 function parseCloudPath(value: string): { bucketName: string; objectName: string } {
   const pathValue = value.startsWith("/") ? value.slice(1) : value;
@@ -140,6 +162,7 @@ function parseCloudPath(value: string): { bucketName: string; objectName: string
 }
 
 function legacyMode(): boolean {
+  if (r2()) return false;
   return !process.env.OBJECT_STORAGE_DIR?.trim() && Boolean(process.env.PRIVATE_OBJECT_DIR?.trim());
 }
 
@@ -174,10 +197,23 @@ export class ObjectStorageService {
   }
 
   getPrivateObjectDir(): string {
+    const client = r2();
+    if (client) return `r2://${client.config.bucket}/${client.config.privatePrefix}`;
     return legacyMode() ? legacyEntityRoot() : this.privateDir();
   }
 
   async searchPublicObject(filePath: string): Promise<StoredObjectFile | null> {
+    const client = r2();
+    if (client) {
+      try {
+        const safe = assertSafeObjectName(filePath);
+        const file = client.file(`/public-objects/${safe}`, `${client.config.publicPrefix}${safe}`);
+        return (await file.exists())[0] ? file : null;
+      } catch (error) {
+        if (error instanceof ObjectNotFoundError) return null;
+        throw error;
+      }
+    }
     if (legacyMode()) {
       const roots = (process.env.PUBLIC_OBJECT_SEARCH_PATHS || "").split(",").map((v) => v.trim()).filter(Boolean);
       for (const root of roots) {
@@ -205,7 +241,7 @@ export class ObjectStorageService {
    */
   async getObjectEntityUploadURL(): Promise<string> {
     const objectId = `uploads/${randomUUID()}`;
-    if (!legacyMode()) await mkdir(join(this.privateDir(), "uploads"), { recursive: true });
+    if (!r2() && !legacyMode()) await mkdir(join(this.privateDir(), "uploads"), { recursive: true });
     return `/objects/${objectId}`;
   }
 
@@ -218,6 +254,11 @@ export class ObjectStorageService {
 
   async saveObjectAtPath(objectPath: string, buffer: Buffer, contentType: string): Promise<void> {
     if (!objectPath.startsWith("/objects/")) throw new ObjectNotFoundError();
+    const client = r2();
+    if (client) {
+      await r2PrivateFile(client, objectPath.slice("/objects/".length)).save(buffer, { contentType });
+      return;
+    }
     if (legacyMode()) {
       const { bucketName, objectName } = parseCloudPath(
         `${legacyEntityRoot()}/${assertSafeObjectName(objectPath.slice("/objects/".length))}`,
@@ -239,6 +280,12 @@ export class ObjectStorageService {
 
   async getObjectEntityFile(objectPath: string): Promise<StoredObjectFile> {
     if (!objectPath.startsWith("/objects/")) throw new ObjectNotFoundError();
+    const client = r2();
+    if (client) {
+      const file = r2PrivateFile(client, objectPath.slice("/objects/".length));
+      if (!(await file.exists())[0]) throw new ObjectNotFoundError();
+      return file;
+    }
     if (legacyMode()) {
       const { bucketName, objectName } = parseCloudPath(
         `${legacyEntityRoot()}/${assertSafeObjectName(objectPath.slice("/objects/".length))}`,
