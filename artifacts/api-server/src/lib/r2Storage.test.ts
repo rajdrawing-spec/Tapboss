@@ -7,8 +7,8 @@ type Stored = { body: Uint8Array; contentType: string };
 let store: Map<string, Stored>;
 let requests: Request[];
 
-async function fakeFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const req = new Request(input as RequestInfo, init);
+async function fakeFetch(input: string | URL | Request, init?: RequestInit): Promise<Response> {
+  const req = new Request(input, init);
   requests.push(req);
   const path = decodeURIComponent(new URL(req.url).pathname);
   const item = store.get(path);
