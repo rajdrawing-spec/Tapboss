@@ -6,11 +6,9 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import pinoHttp from "pino-http";
 import { clerkMiddleware } from "@clerk/express";
-import { publishableKeyFromHost } from "@clerk/shared/keys";
 import {
   CLERK_PROXY_PATH,
   clerkProxyMiddleware,
-  getClerkProxyHost,
 } from "./middlewares/clerkProxyMiddleware";
 import { apiErrorHandler, apiNotFoundHandler } from "./middlewares/apiErrorMiddleware";
 import { mountStaticSite } from "./middlewares/staticSiteMiddleware";
@@ -103,8 +101,8 @@ app.use(express.urlencoded({ extended: true, limit: "5mb" }));
 // depends on auth cannot do that.
 app.use("/api", healthRouter);
 
-// Resolve the publishable key from the request host so the same server can
-// serve multiple Clerk custom domains; falls back to CLERK_PUBLISHABLE_KEY.
+// Use CLERK_PUBLISHABLE_KEY as-is. Deriving it from the request host produced
+// clerk.tapboss.tapashub.com, but the Clerk instance is on tapashub.com.
 //
 // Scoped to /api rather than mounted globally. Clerk's middleware throws when
 // CLERK_SECRET_KEY is absent, and mounted globally that throw also hits
@@ -114,11 +112,8 @@ app.use("/api", healthRouter);
 // serving the frontend shell should not depend on it.
 app.use(
   "/api",
-  clerkMiddleware((req) => ({
-    publishableKey: publishableKeyFromHost(
-      getClerkProxyHost(req) ?? "",
-      process.env.CLERK_PUBLISHABLE_KEY,
-    ),
+  clerkMiddleware(() => ({
+    publishableKey: process.env.CLERK_PUBLISHABLE_KEY,
   })),
 );
 

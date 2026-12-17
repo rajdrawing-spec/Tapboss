@@ -1,7 +1,6 @@
 import * as React from "react"
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ClerkProvider, ClerkLoaded, ClerkLoading, Show } from '@clerk/react';
-import { publishableKeyFromHost } from '@clerk/react/internal';
 import { shadcn } from '@clerk/themes';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -109,11 +108,11 @@ function PageFallback() {
   );
 }
 
-// REQUIRED — copy verbatim.
-const clerkPubKey = publishableKeyFromHost(
-  window.location.hostname,
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY,
-);
+// Use the configured key as-is. publishableKeyFromHost() rebuilt the key as
+// clerk.<current host>, which broke on tapboss.tapashub.com: the Clerk
+// production instance lives on tapashub.com (clerk.tapashub.com), so the app
+// tried to load Clerk from clerk.tapboss.tapashub.com and never rendered.
+const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 // REQUIRED — copy verbatim. Empty in dev, auto-set in prod.
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
 
