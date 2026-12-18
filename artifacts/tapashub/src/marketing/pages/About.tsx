@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useSeo } from "../lib/useSeo";
 import { SectionHeading } from "../components/SectionHeading";
 import { Reveal } from "../components/Reveal";
+import { BRANDS, ECOSYSTEM_GROUPS } from "../data/brands";
 
 const BELIEFS = [
   { title: "Think Bigger", description: "Look beyond today's requirement and understand the larger opportunity." },
@@ -29,11 +30,32 @@ export default function About() {
 
   return (
     <>
-      <section className="mx-auto max-w-4xl px-6 py-20 text-center">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-[1.3fr_1fr] lg:py-28">
         <Reveal>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-primary">About TapasHub</p>
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             We Build What We Believe Should Exist.
           </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+            One team. One operating system. Many independent brands, each built to stand on
+            its own.
+          </p>
+        </Reveal>
+        <Reveal delay={0.15}>
+          <div className="grid grid-cols-3 gap-4 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <div>
+              <p className="text-3xl font-bold text-primary">{BRANDS.length}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Brands Built</p>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-primary">6</p>
+              <p className="mt-1 text-xs text-muted-foreground">Capability Pillars</p>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-primary">{ECOSYSTEM_GROUPS.length}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Ecosystem Groups</p>
+            </div>
+          </div>
         </Reveal>
       </section>
 

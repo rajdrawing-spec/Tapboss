@@ -37,6 +37,16 @@ export default function WhatWeBuild() {
             raw opportunity into a working business.
           </p>
         </Reveal>
+        <Reveal delay={0.1} className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          {JOURNEY.map((step) => (
+            <span
+              key={step.n}
+              className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-muted-foreground"
+            >
+              {step.n} · {step.title}
+            </span>
+          ))}
+        </Reveal>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-24">

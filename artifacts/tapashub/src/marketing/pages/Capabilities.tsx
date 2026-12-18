@@ -1,8 +1,11 @@
 import * as React from "react";
-import { Lightbulb, Palette, Cpu, TrendingUp, ShoppingCart, Settings } from "lucide-react";
+import { Link } from "wouter";
+import { Lightbulb, Palette, Cpu, TrendingUp, ShoppingCart, Settings, ArrowRight } from "lucide-react";
 import { useSeo } from "../lib/useSeo";
 import { Reveal } from "../components/Reveal";
+import { SectionHeading } from "../components/SectionHeading";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const CAPABILITY_GROUPS = [
   {
@@ -71,6 +74,17 @@ export default function Capabilities() {
               </Card>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <SectionHeading align="center" eyebrow="Ready to Build" heading="Have something to build? Let's talk." />
+          <Link href="/contact">
+            <Button size="lg" className="mt-8">
+              Start a Conversation <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </section>
     </>

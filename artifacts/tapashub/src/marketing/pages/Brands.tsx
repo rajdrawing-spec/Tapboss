@@ -1,9 +1,13 @@
 import * as React from "react";
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 import { useSeo } from "../lib/useSeo";
 import { Reveal } from "../components/Reveal";
+import { SectionHeading } from "../components/SectionHeading";
 import { BrandCard } from "../components/BrandCard";
 import { BRANDS, ECOSYSTEM_GROUPS, type EcosystemGroup } from "../data/brands";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export default function Brands() {
   useSeo({
@@ -53,6 +57,17 @@ export default function Brands() {
           {visible.map((brand, i) => (
             <BrandCard key={brand.slug} brand={brand} size="lg" delay={i * 0.04} />
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-card py-20">
+        <div className="mx-auto max-w-4xl px-6 text-center">
+          <SectionHeading align="center" eyebrow="Build With Us" heading="Have a brand idea of your own?" />
+          <Link href="/contact">
+            <Button size="lg" className="mt-8">
+              Start a Conversation <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </section>
     </>

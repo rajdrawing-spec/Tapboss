@@ -1,7 +1,9 @@
 import * as React from "react";
-import { Sparkles, Users, TrendingUp } from "lucide-react";
+import { Link } from "wouter";
+import { Sparkles, Users, TrendingUp, ArrowRight } from "lucide-react";
 import { useSeo } from "../lib/useSeo";
 import { Reveal } from "../components/Reveal";
+import { Button } from "@/components/ui/button";
 
 const PILLARS = [
   { icon: Sparkles, title: "Create", description: "Build new brands and ideas." },
@@ -80,6 +82,13 @@ export default function Vision() {
               <br />
               We are building an ecosystem of companies.
             </p>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <Link href="/contact">
+              <Button size="lg" className="mt-10">
+                Build What Comes Next <ArrowRight className="ml-1.5 h-4 w-4" />
+              </Button>
+            </Link>
           </Reveal>
         </div>
       </section>
