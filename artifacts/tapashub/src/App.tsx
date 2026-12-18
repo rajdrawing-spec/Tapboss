@@ -194,8 +194,8 @@ function SignInFallback() {
             className="mx-auto mb-4 h-20 w-20 object-contain"
           />
           <div className="mb-1">
-            <span className="text-3xl font-black tracking-tight text-foreground">TAPAS</span>
-            <span className="text-3xl font-black tracking-tight text-[#1d90e8]">HUB</span>
+            <span className="text-3xl font-bold tracking-tight text-foreground">TAPAS</span>
+            <span className="text-3xl font-bold tracking-tight text-[#1d90e8]">HUB</span>
           </div>
           <p className="text-base font-semibold text-foreground">Welcome to TapasHub Business OS</p>
           <p className="mt-1 text-sm text-muted-foreground">Connect · Empower · Grow · invite-only access</p>
@@ -371,8 +371,8 @@ function ClerkProviderWithRoutes() {
             <ClerkLoading>
               <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background">
                 <div className="mb-1 text-center">
-                  <span className="text-2xl font-black tracking-tight text-foreground">TAPAS</span>
-                  <span className="text-2xl font-black tracking-tight text-[#1d90e8]">HUB</span>
+                  <span className="text-2xl font-bold tracking-tight text-foreground">TAPAS</span>
+                  <span className="text-2xl font-bold tracking-tight text-[#1d90e8]">HUB</span>
                 </div>
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-primary" />
               </div>

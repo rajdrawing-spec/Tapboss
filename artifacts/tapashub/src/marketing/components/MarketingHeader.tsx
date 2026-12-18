@@ -43,8 +43,8 @@ export function MarketingHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2">
           <img src={`${basePath}/tapashub-logo.png`} alt="TapasHub" className="h-7 w-7 object-contain" />
-          <span className="text-base font-black tracking-tight text-foreground">TAPAS</span>
-          <span className="text-base font-black tracking-tight text-primary">HUB</span>
+          <span className="text-base font-bold tracking-tight text-foreground">TAPAS</span>
+          <span className="text-base font-bold tracking-tight text-primary">HUB</span>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">

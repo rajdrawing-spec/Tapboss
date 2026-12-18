@@ -72,11 +72,15 @@ export default function Home() {
       <section className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-6">
           {CAPABILITY_STRIP.map(({ icon: Icon, label, description }) => (
-            <div key={label} className="bg-card px-5 py-8">
+            <Link
+              key={label}
+              href={`/capabilities#${label.toLowerCase()}`}
+              className="group bg-card px-5 py-8 transition-colors hover:bg-accent"
+            >
               <Icon className="mb-3 h-5 w-5 text-primary" />
-              <p className="text-sm font-semibold text-foreground">{label}</p>
+              <p className="text-sm font-semibold text-foreground group-hover:text-primary">{label}</p>
               <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

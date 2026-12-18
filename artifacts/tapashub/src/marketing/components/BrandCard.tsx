@@ -23,7 +23,7 @@ export function BrandCard({ brand, size = "md", delay = 0 }: { brand: Brand; siz
             />
           ) : (
             <span
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-black"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
               style={{ backgroundColor: `${brand.accent}1a`, color: brand.accent }}
             >
               {brand.name.charAt(0)}
@@ -46,7 +46,7 @@ export function BrandCard({ brand, size = "md", delay = 0 }: { brand: Brand; siz
   );
 
   return (
-    <Reveal delay={delay} className="h-full">
+    <Reveal id={brand.slug} delay={delay} className="h-full scroll-mt-24">
       {isLive ? (
         <a href={brand.url!} target="_blank" rel="noreferrer" className="block h-full" aria-label={`Visit ${brand.name} (opens in a new tab)`}>
           {inner}

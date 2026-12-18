@@ -7,6 +7,7 @@ interface RevealProps {
   delay?: number;
   role?: React.AriaRole;
   "aria-label"?: string;
+  id?: string;
 }
 
 /** Fades + lifts its children into view the first time they enter the viewport. */

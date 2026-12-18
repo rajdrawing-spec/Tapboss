@@ -21,8 +21,8 @@ export function MarketingFooter() {
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <div className="mb-3">
-              <span className="text-lg font-black tracking-tight text-foreground">TAPAS</span>
-              <span className="text-lg font-black tracking-tight text-primary">HUB</span>
+              <span className="text-lg font-bold tracking-tight text-foreground">TAPAS</span>
+              <span className="text-lg font-bold tracking-tight text-primary">HUB</span>
             </div>
             <p className="mb-4 text-sm font-medium text-foreground">
               Creators of Brands. Builders of Businesses.
@@ -51,7 +51,7 @@ export function MarketingFooter() {
             <ul className="space-y-2.5">
               {CAPABILITY_LINKS.map((c) => (
                 <li key={c}>
-                  <Link href="/capabilities" className="text-sm text-muted-foreground hover:text-foreground">
+                  <Link href={`/capabilities#${c.toLowerCase()}`} className="text-sm text-muted-foreground hover:text-foreground">
                     {c}
                   </Link>
                 </li>
@@ -64,7 +64,7 @@ export function MarketingFooter() {
             <ul className="space-y-2.5">
               {BRANDS.map((b) => (
                 <li key={b.slug}>
-                  <Link href="/brands" className="text-sm text-muted-foreground hover:text-foreground">
+                  <Link href={`/brands#${b.slug}`} className="text-sm text-muted-foreground hover:text-foreground">
                     {b.name}
                   </Link>
                 </li>

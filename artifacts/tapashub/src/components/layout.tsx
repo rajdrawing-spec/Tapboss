@@ -655,7 +655,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* Workspace breadcrumb */}
             <div className="hidden sm:flex items-center gap-1.5 pl-1">
               <span className="text-sm text-muted-foreground font-medium">
-                {isParentView ? "TapasHub" : "TapasHub"}
+                TapasHub
               </span>
               {!isParentView && (
                 <>

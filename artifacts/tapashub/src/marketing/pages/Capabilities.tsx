@@ -57,7 +57,7 @@ export default function Capabilities() {
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CAPABILITY_GROUPS.map(({ icon: Icon, title, items }, i) => (
-            <Reveal key={title} delay={i * 0.06}>
+            <Reveal key={title} id={title.toLowerCase()} delay={i * 0.06} className="scroll-mt-24">
               <Card className="h-full p-6">
                 <Icon className="mb-4 h-6 w-6 text-primary" />
                 <h2 className="text-lg font-bold text-foreground">{title}</h2>
